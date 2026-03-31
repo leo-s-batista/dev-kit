@@ -45,6 +45,11 @@ Use esta skill quando:
 
 Sempre faça perguntas primeiro.
 
+Antes de encerrar a interação, faça uma pergunta final explícita:
+- "Você quer que eu registre esta task no Notion agora?"
+- Se a resposta for "sim", executar o fluxo de Notion.
+- Se a resposta for "não", encerrar sem criar.
+
 ## Etapa 1 — Coleta de contexto (obrigatória)
 
 Pergunte de forma simples e objetiva:
@@ -170,6 +175,8 @@ Gerar o prompt final:
 - pronto para uso
 - sem explicações adicionais além do bloco estruturado (salvo se o usuário pedir comentários)
 
+Após entregar o prompt final, **sempre** fazer a pergunta de confirmação de registro no Notion.
+
 ## Regras de decisão
 
 - Se o usuário for técnico → usar linguagem técnica
@@ -191,6 +198,7 @@ Gerar o prompt final:
 1. Perguntas
 2. Refinamento (se necessário)
 3. Prompt final estruturado
-4. (Opcional) Se o usuário quiser Notion: confirmação do formato da ficha na mesma sessão em que a linha for criada, depois criação via MCP e retorno do link/dados
+4. Pergunta final obrigatória: "Deseja registrar esta task no Notion agora?"
+5. (Opcional) Se o usuário quiser Notion: confirmação do formato da ficha na mesma sessão em que a linha for criada, depois criação via MCP e retorno do link/dados
 
 Nunca pular direto para o prompt.
