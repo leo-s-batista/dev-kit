@@ -1,0 +1,7 @@
+set shell := ["bash", "-cu"]
+
+npm cmd:
+    docker compose exec app npm run {{cmd}}
+
+install:
+    docker compose exec app npm install

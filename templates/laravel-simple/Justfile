@@ -1,0 +1,7 @@
+set shell := ["bash", "-cu"]
+
+artisan cmd:
+    docker compose exec app php artisan {{cmd}}
+
+migrate:
+    docker compose exec app php artisan migrate

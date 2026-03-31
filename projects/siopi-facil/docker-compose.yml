@@ -1,0 +1,14 @@
+services:
+  app:
+    image: php:8.2-fpm
+    container_name: siopi-app
+    working_dir: /var/www
+    volumes:
+      - .:/var/www
+    command: sh -c "php -S 0.0.0.0:8000 -t public"
+    networks:
+      - dev-network
+
+networks:
+  dev-network:
+    external: true

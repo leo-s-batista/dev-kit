@@ -1,0 +1,1 @@
+console.log('panel app placeholder'); setInterval(()=>{}, 1000);

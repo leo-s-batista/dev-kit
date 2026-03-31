@@ -1,0 +1,4 @@
+set shell := ["bash", "-cu"]
+
+php cmd:
+    docker compose exec php php {{cmd}}
