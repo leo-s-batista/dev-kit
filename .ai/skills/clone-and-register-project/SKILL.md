@@ -13,13 +13,12 @@ Bring a new project into the ecosystem’s operational standard without assuming
 
 ## Default path
 
-`~/dev/projects/{project-name}`
+`~/dev/projects/{repo-basename}` — **always** the repository name (GitHub/GitLab basename, without `.git`). Do not ask for a separate “local folder name”; derive it from the clone URL.
 
 ## Required steps
 
 1. Gather initial info
    - repository URL
-   - desired local folder name
    - main stack
    - project type:
      - laravel
@@ -29,7 +28,8 @@ Bring a new project into the ecosystem’s operational standard without assuming
      - custom
 
 2. Clone the repository
-   - clone into `~/dev/projects/{name}`
+   - derive `{repo-basename}` from the URL (e.g. `https://github.com/org/pes1_backend.git` → `pes1_backend`)
+   - clone into `~/dev/projects/{repo-basename}`
 
 3. Inspect the project
    - is there `docker-compose.yml`?
@@ -63,6 +63,16 @@ Bring a new project into the ecosystem’s operational standard without assuming
    - confirm how to start the stack
    - confirm local URL
    - confirm shared dependencies
+
+## Laravel + shared infra shortcut
+
+After clone, if the project uses shared MySQL/Redis and central nginx, run from `~/dev`:
+
+```bash
+bash scripts/integrate-laravel-shared-infra.sh <repo-basename> <local-domain>
+```
+
+Example: `bash scripts/integrate-laravel-shared-infra.sh pes1_backend pes1-backend.local`
 
 ## Constraints
 

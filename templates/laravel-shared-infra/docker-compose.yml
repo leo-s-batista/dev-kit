@@ -1,0 +1,43 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: __PREFIX__-app
+    working_dir: /var/www
+    volumes:
+      - .:/var/www
+    networks:
+      - dev-network
+
+  queue:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: __PREFIX__-queue
+    working_dir: /var/www
+    volumes:
+      - .:/var/www
+    networks:
+      - dev-network
+    depends_on:
+      - app
+    command: php artisan queue:work --sleep=3 --tries=3
+
+  schedule:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: __PREFIX__-schedule
+    working_dir: /var/www
+    volumes:
+      - .:/var/www
+    networks:
+      - dev-network
+    depends_on:
+      - app
+    command: php artisan schedule:work
+
+networks:
+  dev-network:
+    external: true

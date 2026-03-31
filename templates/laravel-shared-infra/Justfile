@@ -1,0 +1,13 @@
+set shell := ["bash", "-cu"]
+
+composer-install:
+    docker compose exec app composer install
+
+artisan cmd:
+    docker compose exec app php artisan {{cmd}}
+
+migrate:
+    docker compose exec app php artisan migrate
+
+test:
+    docker compose exec app php artisan test

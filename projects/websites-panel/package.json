@@ -1,7 +1,0 @@
-{
-  "name": "websites-panel",
-  "private": true,
-  "scripts": {
-    "dev": "node server.js"
-  }
-}

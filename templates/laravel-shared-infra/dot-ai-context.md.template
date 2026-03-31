@@ -1,0 +1,10 @@
+# Contexto local — __PROJECT__
+
+- **Stack:** Laravel (PHP-FPM no Docker do projeto).
+- **URL:** http://__DOMAIN__ (nginx central em `~/dev/infra`).
+- **MySQL (compartilhado):** host `mysql` na rede `dev-network`, porta `3306` no host. Banco sugerido: `__DB_NAME__`.
+- **Redis (compartilhado):** host `redis`, porta `6379` no host.
+- **Mail (opcional):** MailHog em `mailhog:1025`, UI em http://localhost:8025 .
+- **Serviços do compose:** `app` (PHP-FPM), `queue` (`queue:work`), `schedule` (`schedule:work`).
+
+Subir o app: `docker compose up -d` na pasta do projeto (com `~/dev/infra` já no ar).
