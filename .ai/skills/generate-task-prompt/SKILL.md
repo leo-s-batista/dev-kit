@@ -175,6 +175,8 @@ Gerar o prompt final:
 - pronto para uso
 - sem explicações adicionais além do bloco estruturado (salvo se o usuário pedir comentários)
 
+Além de exibir o prompt na resposta, **também** deve ser criado um arquivo `.md` correspondente em `~/dev/tasks`, usando um nome derivado do título da task (slug em minúsculas, com espaços substituídos por hífen), contendo exatamente o conteúdo do prompt estruturado.
+
 Após entregar o prompt final, **sempre** fazer a pergunta de confirmação de registro no Notion.
 
 ## Regras de decisão
@@ -198,7 +200,8 @@ Após entregar o prompt final, **sempre** fazer a pergunta de confirmação de r
 1. Perguntas
 2. Refinamento (se necessário)
 3. Prompt final estruturado
-4. Pergunta final obrigatória: "Deseja registrar esta task no Notion agora?"
-5. (Opcional) Se o usuário quiser Notion: confirmação do formato da ficha na mesma sessão em que a linha for criada, depois criação via MCP e retorno do link/dados
+4. Criação de um arquivo `.md` em `~/dev/tasks` com o conteúdo do prompt estruturado
+5. Pergunta final obrigatória: "Deseja registrar esta task no Notion agora?"
+6. (Opcional) Se o usuário quiser Notion: confirmação do formato da ficha na mesma sessão em que a linha for criada, depois criação via MCP e retorno do link/dados
 
 Nunca pular direto para o prompt.

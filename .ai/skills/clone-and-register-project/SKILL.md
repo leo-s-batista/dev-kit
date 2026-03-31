@@ -5,7 +5,7 @@ description: Clone a repo into ~/dev/projects and wire it to shared infra, nginx
 
 # Skill: Clone and Register Project
 
-You clone a new repository and integrate it into the local ecosystem under `~/dev`.
+You bring a repository into the local ecosystem under `~/dev`, either by cloning it or by using an already-created local repository.
 
 ## Goal
 
@@ -27,9 +27,10 @@ Bring a new project into the ecosystem’s operational standard without assuming
      - nuxt
      - custom
 
-2. Bring source code into `~/dev/projects/{repo-basename}`
+2. Ensure source code exists at `~/dev/projects/{repo-basename}`
    - derive `{repo-basename}` from the URL (e.g. `https://github.com/org/pes1_backend.git` → `pes1_backend`)
-   - preferred: clone into `~/dev/projects/{repo-basename}`
+   - if repo does not exist locally: clone into `~/dev/projects/{repo-basename}`
+   - if repo already exists locally (e.g. `pes1_frontend`): skip cloning and continue with inspection
    - if Git auth fails (private repo / missing SSH key), offer local copy fallback:
      - Windows path example: `D:\Main\project` → WSL `/mnt/d/Main/project`
      - copy with `rsync -a <src>/ ~/dev/projects/{repo-basename}/`
@@ -69,7 +70,7 @@ Bring a new project into the ecosystem’s operational standard without assuming
 
 ## Laravel + shared infra shortcut
 
-After clone, if the project uses shared MySQL/Redis and central nginx, run from `~/dev`:
+After source code is available locally, if the project uses shared MySQL/Redis and central nginx, run from `~/dev`:
 
 ```bash
 bash scripts/integrate-laravel-shared-infra.sh <repo-basename> <local-domain> [--no-nginx]
@@ -136,4 +137,4 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "$d='<local-domain>'; $h=
 
 ## Expected outcome
 
-Project cloned, assessed, integrated, and ready for local use with minimal friction.
+Project source available locally (cloned or pre-existing), assessed, integrated, and ready for local use with minimal friction.
