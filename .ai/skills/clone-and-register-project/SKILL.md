@@ -58,6 +58,7 @@ When the user states the repository is already cloned (example: `~/dev/projects/
    - adapt existing Docker
    - apply a template
    - custom mode
+   - when applying a template, ensure `~/dev/templates` exists first; if missing, create it and add/populate the required template before proceeding
 
 5. Required questions
    - use shared MySQL?
@@ -103,6 +104,11 @@ Without nginx at first: `bash scripts/integrate-laravel-shared-infra.sh pes1_bac
 For Laravel behind central nginx with PHP-FPM in project container:
 - nginx root can point to `/var/www/projects/<project>/public` (nginx container path)
 - but `SCRIPT_FILENAME` must target the PHP container mount path (usually `/var/www/public$fastcgi_script_name`)
+- avoid static nginx upstream declarations that resolve only at startup when services may be down
+- prefer Docker DNS dynamic resolution for upstreams:
+  - add `resolver 127.0.0.11 valid=10s ipv6=off;`
+  - set upstream as variable inside `location` (e.g. `set $upstream app:8080;`)
+  - use `proxy_pass http://$upstream;` (or `fastcgi_pass $upstream;`) so nginx can start even if app containers are not yet up
 - after adding/changing conf files, reload/restart nginx to ensure active config is updated
 
 ### Hosts guidance (WSL + Windows)
