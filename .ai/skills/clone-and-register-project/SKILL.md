@@ -27,9 +27,12 @@ Bring a new project into the ecosystem’s operational standard without assuming
      - nuxt
      - custom
 
-2. Clone the repository
+2. Bring source code into `~/dev/projects/{repo-basename}`
    - derive `{repo-basename}` from the URL (e.g. `https://github.com/org/pes1_backend.git` → `pes1_backend`)
-   - clone into `~/dev/projects/{repo-basename}`
+   - preferred: clone into `~/dev/projects/{repo-basename}`
+   - if Git auth fails (private repo / missing SSH key), offer local copy fallback:
+     - Windows path example: `D:\Main\project` → WSL `/mnt/d/Main/project`
+     - copy with `rsync -a <src>/ ~/dev/projects/{repo-basename}/`
 
 3. Inspect the project
    - is there `docker-compose.yml`?
@@ -74,6 +77,34 @@ bash scripts/integrate-laravel-shared-infra.sh <repo-basename> <local-domain> [-
 
 Example: `bash scripts/integrate-laravel-shared-infra.sh pes1_backend pes1-backend.local`
 Without nginx at first: `bash scripts/integrate-laravel-shared-infra.sh pes1_backend pes1-backend.local --no-nginx`
+
+### What the script should guarantee
+
+- writes project `Dockerfile`, `docker-compose.yml`, `.dockerignore`, `Justfile`
+- creates/updates `.ai/context.md`
+- adds DB creation statement to infra MySQL init file when missing
+- if nginx is enabled, writes `infra/nginx/conf.d/<domain>.conf`
+- `docker-compose.yml` must be rendered with placeholders replaced (`__PREFIX__`, etc.), not copied raw
+
+### Nginx + PHP-FPM requirement
+
+For Laravel behind central nginx with PHP-FPM in project container:
+- nginx root can point to `/var/www/projects/<project>/public` (nginx container path)
+- but `SCRIPT_FILENAME` must target the PHP container mount path (usually `/var/www/public$fastcgi_script_name`)
+- after adding/changing conf files, reload/restart nginx to ensure active config is updated
+
+### Hosts guidance (WSL + Windows)
+
+If browser runs on Windows, update Windows hosts file too:
+- `C:\Windows\System32\drivers\etc\hosts`
+- add: `127.0.0.1 <local-domain>`
+- `hosts` is a file, not a folder
+
+### Post-setup smoke checks
+
+- `docker ps` shows infra + project containers healthy
+- `curl -i http://<local-domain>` returns non-502
+- if 502 occurs, check nginx logs + upstream host resolution and php-fpm script filename mapping
 
 ## Constraints
 
