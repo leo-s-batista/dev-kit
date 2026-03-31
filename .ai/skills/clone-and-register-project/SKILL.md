@@ -100,6 +100,27 @@ If browser runs on Windows, update Windows hosts file too:
 - add: `127.0.0.1 <local-domain>`
 - `hosts` is a file, not a folder
 
+PowerShell snippet (run as Administrator) to add safely only when missing:
+
+```powershell
+$domain = "<local-domain>"
+$hostsPath = "$env:WINDIR\System32\drivers\etc\hosts"
+$entry = "127.0.0.1 $domain"
+
+if (-not (Select-String -Path $hostsPath -Pattern "^\s*127\.0\.0\.1\s+$([regex]::Escape($domain))(\s|$)" -Quiet)) {
+    Add-Content -Path $hostsPath -Value "`r`n$entry"
+    Write-Host "Added hosts entry: $entry"
+} else {
+    Write-Host "Hosts entry already exists: $entry"
+}
+```
+
+One-liner alternative:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$d='<local-domain>'; $h='$env:WINDIR\System32\drivers\etc\hosts'; $e='127.0.0.1 '+$d; if(-not (Select-String -Path $h -Pattern ('^\s*127\.0\.0\.1\s+'+[regex]::Escape($d)+'(\s|$)') -Quiet)){ Add-Content -Path $h -Value ('`r`n'+$e); Write-Host ('Added: '+$e) } else { Write-Host ('Already exists: '+$e) }"
+```
+
 ### Post-setup smoke checks
 
 - `docker ps` shows infra + project containers healthy
