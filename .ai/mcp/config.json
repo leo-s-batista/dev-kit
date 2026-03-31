@@ -76,7 +76,7 @@
         "mcp/github"
       ],
       "env": {
-        "GITHUB_PERSONAL_ACCESS_TOKEN": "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"
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "<GITHUB_PERSONAL_ACCESS_TOKEN>"
       }
     }
   }
