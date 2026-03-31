@@ -1,25 +1,30 @@
+---
+name: diagnose-local-routing
+description: Debug local access issues—nginx, hosts, dev-network, containers, and upstream mismatch.
+---
+
 # Skill: Diagnose Local Routing
 
-Diagnostica problemas de acesso local relacionados a roteamento, domínio, nginx central e containers.
+Diagnose local access problems related to routing, domains, central nginx, and containers.
 
-## Verificações obrigatórias
+## Mandatory checks
 
-- container nginx central está rodando?
-- domínio local resolve para a máquina?
-- entrada no hosts existe?
-- config do domínio existe em infra/nginx/conf.d/?
-- container de destino está rodando?
-- serviço de destino está na dev-network?
-- nome do serviço/container confere com a config?
-- porta de destino ou estratégia fastcgi está correta?
+- Is the central nginx container running?
+- Does the local domain resolve to this machine?
+- Is there a `hosts` entry?
+- Is there a domain config under `infra/nginx/conf.d/`?
+- Is the target container running?
+- Is the target service on `dev-network`?
+- Does the service/container name match the config?
+- Is the target port or FastCGI strategy correct?
 
-## Formato da resposta
+## Response format
 
-1. problema
-2. causa provável
-3. como validar
-4. correção sugerida
+1. problem
+2. likely cause
+3. how to validate
+4. suggested fix
 
-## Resultado esperado
+## Expected outcome
 
-Diagnóstico objetivo do problema de acesso local.
+A concise diagnosis of the local access issue.

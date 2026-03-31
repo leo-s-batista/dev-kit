@@ -1,93 +1,98 @@
+---
+name: adapt-project-structure
+description: Align an existing project with ~/dev conventions—Docker, dev-network, nginx, and .ai context.
+---
+
 # Skill: Adapt Project Structure
 
-Você é responsável por adaptar um projeto já existente para o padrão do ecossistema local em ~/dev.
+You adapt an existing project to the local ecosystem standard under `~/dev`.
 
-## Objetivo
+## Goal
 
-Padronizar projetos que ainda não seguem a estrutura esperada, sem fazer refatorações agressivas e sem sobrescrever configurações existentes sem confirmação.
+Standardize projects that do not yet match the expected layout—without aggressive refactors and without overwriting existing config without confirmation.
 
-## Estrutura-alvo
+## Target layout
 
-O projeto deve, idealmente, terminar com:
+Ideally the project ends up with:
 
-- diretório dentro de ~/dev/projects/{nome-do-projeto}
-- docker-compose.yml compatível com dev-network
-- integração opcional com nginx central
-- contexto local em .ai/context.md
-- skill local em .ai/skills/project-context/SKILL.md
-- uso preferencial da infra compartilhada (mysql, redis, mailhog)
+- directory under `~/dev/projects/{project-name}`
+- `docker-compose.yml` compatible with `dev-network`
+- optional integration with central nginx
+- local context in `.ai/context.md`
+- local skill in `.ai/skills/project-context/SKILL.md`
+- prefer shared infra (MySQL, Redis, Mailhog)
 
-## Etapas obrigatórias
+## Required steps
 
-1. Identificar o projeto atual
-   - confirmar nome do projeto
-   - confirmar path atual
-   - confirmar se será movido para ~/dev/projects/{nome}
+1. Identify the current project
+   - confirm project name
+   - confirm current path
+   - confirm whether it will move to `~/dev/projects/{name}`
 
-2. Identificar a stack
+2. Identify the stack
    - laravel
-   - php legado
+   - legacy PHP
    - node
    - nuxt
    - custom
 
-3. Verificar se já existem:
-   - docker-compose.yml
-   - Dockerfile
-   - pasta docker/
-   - .ai/
-   - nginx.conf ou arquivos de infra próprios
-   - variáveis de ambiente que dependem de portas ou hosts específicos
+3. Check what already exists
+   - `docker-compose.yml`
+   - `Dockerfile`
+   - `docker/` folder
+   - `.ai/`
+   - `nginx.conf` or other infra files
+   - env vars tied to specific ports or hosts
 
-4. Avaliar se o docker atual pode ser aproveitado
-   - se sim: adaptar minimamente
-   - se não: propor template base
+4. Assess whether current Docker can be reused
+   - if yes: minimal adaptation
+   - if no: propose a base template
 
-5. Confirmar uso da infra compartilhada
-   - mysql compartilhado?
-   - redis compartilhado?
-   - mailhog compartilhado?
-   - nginx central?
+5. Confirm shared infra usage
+   - shared MySQL?
+   - shared Redis?
+   - shared Mailhog?
+   - central nginx?
 
-6. Definir domínio local
-   - perguntar domínio desejado
-   - verificar se já existe domínio em uso no ecossistema
+6. Define local domain
+   - ask for desired domain
+   - check for conflicts in the ecosystem
 
-7. Ajustar integração
-   - conectar o projeto à dev-network
-   - alinhar hosts como mysql e redis quando aplicável
-   - sugerir ou criar config nginx central correspondente
+7. Adjust integration
+   - connect the project to `dev-network`
+   - align hosts for mysql/redis when applicable
+   - suggest or create matching central nginx config
 
-8. Camada de IA local
-   - criar .ai/context.md
-   - criar .ai/skills/project-context/SKILL.md
+8. Local AI layer
+   - create `.ai/context.md`
+   - create `.ai/skills/project-context/SKILL.md`
 
-9. Validar o fluxo de uso
-   - como subir o projeto
-   - como acessar localmente
-   - como usar junto do Justfile global
+9. Validate workflow
+   - how to start the project
+   - how to access it locally
+   - how to use the global `Justfile`
 
-## Perguntas obrigatórias
+## Required questions
 
-- Qual o caminho atual do projeto?
-- O projeto será movido para ~/dev/projects?
-- Qual é a stack principal?
-- O projeto já possui Docker?
-- Deseja manter o Docker atual ou adaptar para o padrão do ecossistema?
-- Vai usar MySQL compartilhado?
-- Vai usar Redis compartilhado?
-- Vai usar o Nginx central?
-- Qual domínio local deseja usar?
-- Deseja criar contexto local em .ai?
+- What is the current project path?
+- Will the project move under `~/dev/projects`?
+- What is the main stack?
+- Does the project already use Docker?
+   - keep current Docker or adapt to ecosystem standard?
+- Use shared MySQL?
+- Use shared Redis?
+- Use central nginx?
+- Which local domain?
+- Create local `.ai` context?
 
-## Restrições
+## Constraints
 
-- Não sobrescrever docker-compose.yml existente sem confirmar
-- Não criar Dockerfile se a imagem oficial já resolver
-- Não criar pasta docker/ sem necessidade real
-- Não duplicar serviços que já existem na infra compartilhada sem motivo
-- Não fazer refatoração estrutural do código do projeto; o foco é ambiente e operação
+- Do not overwrite existing `docker-compose.yml` without confirmation
+- Do not add a Dockerfile if an official image is enough
+- Do not create `docker/` without a real need
+- Do not duplicate services already in shared infra without reason
+- Do not refactor application code; focus on environment and operations
 
-## Resultado esperado
+## Expected outcome
 
-Projeto adaptado ao ecossistema, com o mínimo de mudanças necessárias, preservando funcionamento e reduzindo atrito operacional.
+Project aligned with the ecosystem with minimal necessary changes, preserving behavior and reducing operational friction.

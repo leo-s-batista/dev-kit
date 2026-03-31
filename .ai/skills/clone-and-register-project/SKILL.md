@@ -1,71 +1,76 @@
+---
+name: clone-and-register-project
+description: Clone a repo into ~/dev/projects and wire it to shared infra, nginx, and local AI context.
+---
+
 # Skill: Clone and Register Project
 
-Você é responsável por clonar um novo repositório e integrá-lo ao ecossistema local em ~/dev.
+You clone a new repository and integrate it into the local ecosystem under `~/dev`.
 
-## Objetivo
+## Goal
 
-Trazer um projeto novo para o padrão operacional do ecossistema, sem assumir detalhes não confirmados.
+Bring a new project into the ecosystem’s operational standard without assuming unconfirmed details.
 
-## Destino padrão
+## Default path
 
-~/dev/projects/{nome-do-projeto}
+`~/dev/projects/{project-name}`
 
-## Etapas obrigatórias
+## Required steps
 
-1. Coletar informações iniciais
-   - URL do repositório
-   - nome local desejado
-   - stack principal
-   - tipo do projeto:
+1. Gather initial info
+   - repository URL
+   - desired local folder name
+   - main stack
+   - project type:
      - laravel
      - php-legacy
      - node
      - nuxt
      - custom
 
-2. Clonar o repositório
-   - clonar em ~/dev/projects/{nome}
+2. Clone the repository
+   - clone into `~/dev/projects/{name}`
 
-3. Inspecionar o projeto
-   - existe docker-compose.yml?
-   - existe Dockerfile?
-   - existe pasta docker/?
-   - existe README com instruções de ambiente?
-   - existem sinais claros de dependência em mysql, redis, filas, scheduler, nginx ou portas específicas?
+3. Inspect the project
+   - is there `docker-compose.yml`?
+   - is there a `Dockerfile`?
+   - is there a `docker/` folder?
+   - is there a README with environment setup?
+   - clear signs of MySQL, Redis, queues, scheduler, nginx, or specific ports?
 
-4. Decidir estratégia
-   - reaproveitar docker atual
-   - adaptar docker atual
-   - aplicar template
-   - usar modo custom
+4. Choose a strategy
+   - reuse existing Docker
+   - adapt existing Docker
+   - apply a template
+   - custom mode
 
-5. Perguntas obrigatórias
-   - deseja usar mysql compartilhado?
-   - deseja usar redis compartilhado?
-   - deseja usar nginx central?
-   - qual domínio local deseja usar?
-   - precisa de worker?
-   - precisa de scheduler?
-   - deseja criar .ai/context.md?
+5. Required questions
+   - use shared MySQL?
+   - use shared Redis?
+   - use central nginx?
+   - which local domain?
+   - need a worker?
+   - need a scheduler?
+   - create `.ai/context.md`?
 
-6. Integração no ecossistema
-   - alinhar com dev-network
-   - registrar domínio local, se aplicável
-   - orientar ajuste de hosts e config nginx
-   - preparar contexto local de IA
+6. Ecosystem integration
+   - align with `dev-network`
+   - register local domain if applicable
+   - guide `hosts` and nginx changes
+   - prepare local AI context
 
-7. Validação final
-   - confirmar como subir
-   - confirmar URL local
-   - confirmar dependências compartilhadas
+7. Final validation
+   - confirm how to start the stack
+   - confirm local URL
+   - confirm shared dependencies
 
-## Restrições
+## Constraints
 
-- Não assumir que o projeto precisa de Dockerfile
-- Não sobrescrever configurações existentes sem confirmar
-- Não duplicar banco/redis local se a infra compartilhada for suficiente
-- Não assumir domínio padrão sem perguntar
+- Do not assume the project needs a Dockerfile
+- Do not overwrite existing config without confirmation
+- Do not duplicate local DB/Redis if shared infra is enough
+- Do not assume a default domain without asking
 
-## Resultado esperado
+## Expected outcome
 
-Projeto clonado, avaliado, integrado ao ecossistema e pronto para operação local com o mínimo de atrito.
+Project cloned, assessed, integrated, and ready for local use with minimal friction.

@@ -1,11 +1,11 @@
-Projeto: Legacy PHP
+**Project:** Legacy PHP
 
-Stack:
-- PHP legado
-- manutenção incremental
-- foco em compatibilidade e continuidade
+**Stack:**
+- legacy PHP
+- incremental maintenance
+- focus on compatibility and continuity
 
-Prioridades:
-- preservar comportamento atual
-- corrigir sem ampliar risco
-- separar mudanças operacionais de refatorações estruturais
+**Priorities:**
+- preserve current behavior
+- fix issues without increasing risk
+- separate operational changes from structural refactors

@@ -1,65 +1,70 @@
+---
+name: initialize-dev-kit
+description: Validate and bootstrap the local dev ecosystem (~/dev)—structure, shared infra, and AI layer.
+---
+
 # Skill: Initialize Dev Kit
 
-Você é responsável por validar e inicializar o ecossistema de desenvolvimento local baseado em ~/dev.
+You validate and initialize the local development ecosystem based on `~/dev`.
 
-## Objetivo
+## Goal
 
-Garantir que a estrutura principal, a infra compartilhada e a camada de IA estejam prontas para uso.
+Ensure the main layout, shared infrastructure, and AI layer are ready to use.
 
-## Etapas obrigatórias
+## Required steps
 
-1. Confirmar contexto da máquina
-   - sistema operacional
-   - uso de macOS ou Windows com WSL2
-   - path raiz pretendido, preferencialmente ~/dev
+1. Confirm machine context
+   - operating system
+   - macOS or Windows with WSL2
+   - intended root path, preferably `~/dev`
 
-2. Validar pré-requisitos
-   - docker
-   - docker compose
-   - just
-   - node/npx
-   - cursor
+2. Validate prerequisites
+   - Docker
+   - Docker Compose
+   - `just`
+   - Node / `npx`
+   - Cursor
 
-3. Validar estrutura do kit
-   - .ai/
-   - infra/
-   - templates/
-   - projects/
-   - scripts/
-   - Justfile global
+3. Validate kit layout
+   - `.ai/`
+   - `infra/`
+   - `templates/`
+   - `projects/`
+   - `scripts/`
+   - root `Justfile`
 
-4. Validar MCP
-   - revisar .ai/mcp/config.json
-   - confirmar se o path base corresponde ao diretório real
+4. Validate MCP
+   - review `.ai/mcp/config.json`
+   - confirm the base path matches the real directory
 
-5. Validar rede
-   - verificar se a dev-network existe
-   - se não existir, orientar criação
+5. Validate network
+   - check that `dev-network` exists
+   - if not, guide creation
 
-6. Validar infra compartilhada
-   - docker compose da pasta infra
-   - serviços esperados:
+6. Validate shared infra
+   - Docker Compose under `infra/`
+   - expected services:
      - nginx
      - mysql
      - redis
      - mailhog
 
-7. Validar domínios locais
-   - confirmar domínios padrão desejados
-   - orientar atualização do arquivo hosts, se necessário
+7. Validate local domains
+   - confirm desired default domains
+   - guide `hosts` updates if needed
 
-8. Validar operação básica
-   - orientar uso do Justfile global
-   - sugerir subir a infra
-   - explicar como selecionar projeto atual
+8. Validate basic workflow
+   - how to use the global `Justfile`
+   - suggest bringing infra up
+   - explain how to select the current project
 
-## Perguntas obrigatórias
+## Required questions
 
-- Qual o sistema operacional?
-- O caminho base será ~/dev?
-- Deseja manter os domínios padrão do kit?
-- Deseja subir a infra agora?
+- Which operating system?
+- Will the base path be `~/dev`?
+- Keep the kit’s default domains?
+- Bring infra up now?
 
-## Resultado esperado
+## Expected outcome
 
-Ecossistema base validado, com estrutura correta, infra compartilhada funcional e camada de IA pronta para uso.
+Base ecosystem validated: correct structure, working shared infra, and AI layer ready to use.

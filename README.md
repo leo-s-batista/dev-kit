@@ -1,18 +1,18 @@
 # Dev Ecosystem Kit
 
-Kit base para um ecossistema de desenvolvimento local com:
+Base kit for a local development ecosystem with:
 
-- Docker-first
-- infra compartilhada
-- Nginx central
-- MySQL, Redis e Mailhog compartilhados
-- projetos isolados em `projects/`
-- `.ai/` global e `.ai/` local por projeto
-- skills operacionais para Cursor
-- `Justfile` global como interface principal
-- templates para novos projetos
+- Docker-first workflow
+- shared infrastructure
+- central Nginx
+- shared MySQL, Redis, and Mailhog
+- isolated projects under `projects/`
+- global `.ai/` and per-project `.ai/` for **Cursor** (rules, skills, agents, context)
+- operational skills for Cursor
+- global `Justfile` as the main interface
+- templates for new projects
 
-## Estrutura
+## Layout
 
 ```txt
 ~/dev/
@@ -25,7 +25,7 @@ Kit base para um ecossistema de desenvolvimento local com:
   .env.dev
 ```
 
-## Fluxo sugerido
+## Suggested workflow
 
 ```bash
 cd ~/dev
@@ -36,9 +36,9 @@ just open
 just app-up
 ```
 
-## Observações
+## Notes
 
-1. Ajuste o path em `.ai/mcp/config.json` para o caminho real da sua máquina.
-2. Adicione os domínios locais no arquivo `hosts`.
-3. O `Justfile` global concentra os comandos padrão do ecossistema.
-4. `Justfile` local só deve existir quando o projeto tiver tarefas próprias relevantes.
+1. Set the path in `.ai/mcp/config.json` to your machine’s real base directory.
+2. Add local domains to your `hosts` file.
+3. The global `Justfile` holds default ecosystem commands.
+4. A local `Justfile` should exist only when the project has meaningful project-specific tasks.

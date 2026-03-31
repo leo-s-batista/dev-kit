@@ -1,11 +1,11 @@
-Projeto: Websites Panel
+**Project:** Websites Panel
 
-Stack:
-- Node / frontend admin
-- múltiplos clientes e sites
-- gestão de conteúdo e operação
+**Stack:**
+- Node / admin frontend
+- multiple clients and sites
+- content and operations management
 
-Prioridades:
-- previsibilidade operacional
-- clareza de arquitetura
-- evitar regressões multi-tenant
+**Priorities:**
+- predictable operations
+- clear architecture
+- avoid multi-tenant regressions

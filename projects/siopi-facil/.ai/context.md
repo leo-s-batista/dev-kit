@@ -1,17 +1,17 @@
-Projeto: Siopi Fácil
+**Project:** Siopi Fácil
 
-Stack:
+**Stack:**
 - Laravel / PHP
-- integrações com Caixa
-- filas
-- scraping e automações
+- Caixa integrations
+- queues
+- scraping and automation
 
-Prioridades:
-- estabilidade
-- isolamento por cliente
-- observabilidade
-- segurança
+**Priorities:**
+- stability
+- per-client isolation
+- observability
+- security
 
-Evitar:
-- refatoração agressiva
-- quebra de fluxo legado
+**Avoid:**
+- aggressive refactors
+- breaking legacy flows

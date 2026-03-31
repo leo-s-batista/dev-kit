@@ -1,6 +1,10 @@
+---
+name: project-context
+description: Websites Panel—multi-tenant admin, module impact, and operations.
+---
+
 # Skill: Project Context
 
-Contexto do projeto websites-panel.
+Websites Panel project context.
 
-Objetivo:
-- ajudar a IA a considerar arquitetura multi-tenant, operação do painel e impacto entre módulos.
+**Goal:** help the model account for multi-tenant architecture, panel operations, and cross-module impact.

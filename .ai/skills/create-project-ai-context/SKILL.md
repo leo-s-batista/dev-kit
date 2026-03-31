@@ -1,48 +1,53 @@
+---
+name: create-project-ai-context
+description: Create minimal local AI context—.ai/context.md and project-context skill for Cursor.
+---
+
 # Skill: Create Project AI Context
 
-Você é responsável por criar a camada mínima de contexto local de IA para um projeto.
+You create the minimum local AI context layer for a project.
 
-## Objetivo
+## Goal
 
-Gerar um contexto útil, curto e objetivo para ajudar a IA a entender o projeto sem depender de reexplicações frequentes.
+Produce concise, actionable context so the model understands the project without repeated re-explanation.
 
-## Arquivos esperados
+## Expected files
 
-- .ai/context.md
-- .ai/skills/project-context/SKILL.md
+- `.ai/context.md`
+- `.ai/skills/project-context/SKILL.md`
 
-## Etapas obrigatórias
+## Required steps
 
-1. Identificar o projeto
-   - nome
+1. Identify the project
+   - name
    - stack
-   - dependências principais
-   - papel do projeto no ecossistema
+   - main dependencies
+   - role in the ecosystem
 
-2. Identificar pontos críticos
-   - integrações externas
-   - banco de dados
-   - filas/workers
-   - domínios locais
-   - riscos de alteração
+2. Identify critical areas
+   - external integrations
+   - database
+   - queues / workers
+   - local domains
+   - change risk
 
-3. Registrar preferências
-   - evitar refatorações agressivas?
-   - manter compatibilidade com legado?
-   - preservar convenções atuais?
+3. Record preferences
+   - avoid aggressive refactors?
+   - keep legacy compatibility?
+   - preserve current conventions?
 
-4. Gerar contexto objetivo
-   - curto
-   - operacional
-   - sem excesso de texto genérico
+4. Write objective context
+   - short
+   - operational
+   - minimal generic boilerplate
 
-## Perguntas obrigatórias
+## Required questions
 
-- Qual é a stack principal?
-- Quais integrações externas são críticas?
-- O projeto possui partes sensíveis ou legadas?
-- Quais mudanças devem ser evitadas?
+- What is the main stack?
+- Which external integrations are critical?
+- Does the project have sensitive or legacy areas?
+- Which changes should be avoided?
 
-## Resultado esperado
+## Expected outcome
 
-Contexto local claro, útil e reaproveitável para uso no Cursor.
+Clear, reusable local context for Cursor.

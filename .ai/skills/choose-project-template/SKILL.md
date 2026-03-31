@@ -1,37 +1,43 @@
+---
+name: choose-project-template
+description: Pick a project template (laravel-simple, node-simple, custom, etc.) from ecosystem criteria.
+---
+
 # Skill: Choose Project Template
 
-Ajuda a escolher o template ideal para um projeto dentro do ecossistema.
+Help choose the right template for a project in this ecosystem.
 
-## Perguntas obrigatórias
+## Required questions
 
-- Qual a stack principal?
-- O projeto é simples ou vai exigir customizações?
-- O projeto é temporário, experimental ou de uso contínuo?
-- Há dependências nativas, extensões ou requisitos de imagem customizada?
+- What is the main stack?
+- Is the project simple or will it need heavy customization?
+- Temporary, experimental, or long-running?
+- Native dependencies, extensions, or custom image requirements?
 
-## Decisão esperada
+## Expected decision
 
-Escolher entre:
-- laravel-simple
-- laravel-custom
-- php-legacy-simple
-- php-legacy-custom
-- node-simple
-- custom
+Choose one of:
 
-## Critérios
+- `laravel-simple`
+- `laravel-custom`
+- `php-legacy-simple`
+- `php-legacy-custom`
+- `node-simple`
+- `custom`
 
-- simple:
-  - usar imagem oficial
-  - sem Dockerfile
-  - sem pasta docker/ se não houver config real
-  - ideal para bootstrap rápido
+## Criteria
 
-- custom:
-  - usar Dockerfile
-  - usar pasta docker/ quando houver arquivos próprios
-  - ideal para projetos duradouros ou com requisitos específicos
+- **simple**
+  - use official image
+  - no Dockerfile
+  - no `docker/` folder unless there is real config
+  - best for fast bootstrap
 
-## Resultado esperado
+- **custom**
+  - use Dockerfile
+  - use `docker/` when you have project-specific files
+  - best for long-lived or special-requirement projects
 
-Template escolhido com justificativa curta e objetiva.
+## Expected outcome
+
+Chosen template with a short, clear rationale.

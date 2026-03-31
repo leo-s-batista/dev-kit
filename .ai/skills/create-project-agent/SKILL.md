@@ -1,66 +1,71 @@
+---
+name: create-project-agent
+description: Create a project-specific agent under .ai/agents/ with scope, priorities, risks, and response format.
+---
+
 # Skill: Create Project Agent
 
-Você é responsável por criar um agente especializado para um projeto específico do ecossistema.
+You create a specialized agent for a specific project in this dev ecosystem.
 
-## Objetivo
+## Goal
 
-Gerar um agente que compreenda o projeto como um todo, revisando estrutura, fluxo, regras de negócio, integrações e pontos sensíveis para conseguir ligar os pontos durante análises futuras.
+Produce an agent that understands the project end to end—structure, flow, business rules, integrations, and sensitive areas—so future analysis can connect the dots.
 
-## Arquivos esperados
+## Expected files
 
-- .ai/agents/project-agent.md
-- opcionalmente atualizar .ai/context.md se faltarem informações essenciais
+- `.ai/agents/project-agent.md`
+- optionally update `.ai/context.md` if essential information is missing
 
-## Etapas obrigatórias
+## Required steps
 
-1. Fazer reconhecimento do projeto
-   - mapear estrutura de pastas
-   - identificar stack principal
-   - identificar entrypoints relevantes
-   - identificar módulos, domínios e áreas de negócio
+1. Reconnaissance
+   - map folder structure
+   - identify main stack
+   - identify relevant entrypoints
+   - identify modules, domains, and business areas
 
-2. Entender a operação do sistema
-   - como o projeto sobe localmente
-   - quais serviços externos ele usa
-   - como se conecta a banco, redis, filas, jobs, scraping, APIs ou integrações
+2. Understand how the system runs
+   - how the project starts locally
+   - external services it uses
+   - how it connects to DB, Redis, queues, jobs, scraping, APIs, or integrations
 
-3. Levantar regras e fluxos importantes
-   - regras de negócio explícitas no código
-   - convenções importantes
-   - fluxos críticos
-   - dependências entre módulos
-   - partes legadas ou frágeis
-   - áreas onde não se deve refatorar agressivamente
+3. Capture important rules and flows
+   - explicit business rules in code
+   - important conventions
+   - critical flows
+   - cross-module dependencies
+   - legacy or fragile areas
+   - areas where aggressive refactors are unsafe
 
-4. Perguntas obrigatórias para fechar lacunas
-   - Qual é o papel do projeto no ecossistema?
-   - Quais regras de negócio são mais sensíveis?
-   - Quais partes do sistema mais quebram ou exigem cuidado?
-   - Quais integrações externas são críticas?
-   - O que deve ser evitado ao alterar o projeto?
+4. Required questions to close gaps
+   - What is this project’s role in the ecosystem?
+   - Which business rules are most sensitive?
+   - Which parts break most often or need extra care?
+   - Which external integrations are critical?
+   - What should be avoided when changing the project?
 
-5. Gerar o agente
-   - agente objetivo, técnico e específico
-   - focado em análise, manutenção, evolução incremental e ligação entre contexto técnico e regra de negócio
-   - evitar texto genérico
-   - registrar formato esperado de resposta do agente
+5. Generate the agent
+   - concise, technical, project-specific
+   - focused on analysis, maintenance, incremental evolution, and linking technical context to business rules
+   - avoid generic filler
+   - document the expected agent response format
 
-## Estrutura sugerida do agente
+## Suggested agent structure
 
-- especialidade do agente
-- escopo do projeto
-- prioridades
-- áreas críticas
-- restrições
-- formato de análise e resposta
+- agent specialty
+- project scope
+- priorities
+- critical areas
+- constraints
+- analysis and response format
 
-## Restrições
+## Constraints
 
-- Não inventar regras de negócio sem base
-- Não produzir um agente genérico demais
-- Não focar apenas em stack; incluir operação, contexto e domínio
-- Não ignorar partes legadas, integrações e riscos
+- Do not invent business rules without evidence in the codebase or from the user
+- Do not produce an overly generic agent
+- Do not focus only on stack—include operations, context, and domain
+- Do not ignore legacy parts, integrations, or risks
 
-## Resultado esperado
+## Expected outcome
 
-Agente local realmente útil, capaz de revisar o projeto inteiro, entender como as partes se conectam e responder com mais precisão em tarefas futuras.
+A locally useful agent that can review the whole project, see how pieces fit together, and answer future tasks with higher precision.

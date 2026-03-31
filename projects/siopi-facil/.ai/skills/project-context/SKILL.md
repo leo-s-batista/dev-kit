@@ -1,16 +1,21 @@
+---
+name: project-context
+description: Siopi Fácil—Laravel, Caixa integrations, queues, scraping; stability and critical paths.
+---
+
 # Skill: Project Context
 
-Define o contexto técnico do projeto atual.
+Defines the technical context for this project.
 
-## Informações
+## Sections
 
-- nome do projeto
+- project name
 - stack
-- dependências
-- banco de dados
-- filas
-- pontos críticos
+- dependencies
+- database
+- queues
+- critical areas
 
-## Objetivo
+## Goal
 
-Ajudar a IA a responder com precisão sem precisar reexplicar o sistema.
+Help the model answer accurately without re-explaining the system each time.

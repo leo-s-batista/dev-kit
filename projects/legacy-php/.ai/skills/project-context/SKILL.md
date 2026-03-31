@@ -1,6 +1,10 @@
+---
+name: project-context
+description: Legacy PHP—stability, compatibility, and low-risk changes.
+---
+
 # Skill: Project Context
 
-Contexto do projeto legado.
+Legacy project context.
 
-Objetivo:
-- orientar análises com foco em estabilidade, compatibilidade e baixo risco.
+**Goal:** steer analysis toward stability, compatibility, and low-risk changes.
