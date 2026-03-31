@@ -1,36 +1,37 @@
 ---
-title: Skills do Dev Kit (`.ai/skills`)
-description: Visão geral das skills disponíveis no ecossistema `~/dev` e quando usá‑las.
+title: Dev Kit Skills (`.ai/skills`)
+description: Overview of the skills available in the `~/dev` ecosystem and when to use them.
 ---
 
-## Visão geral
+## Overview
 
-Este diretório contém as skills principais que estruturam o ecossistema local em `~/dev`.  
-Cada subpasta contém um `SKILL.md` com instruções detalhadas para o agente.
+This directory contains the main skills that structure the local ecosystem in `~/dev`.  
+Each subfolder contains a `SKILL.md` with detailed instructions for the agent.
 
-## Lista de skills
+## Skills list
 
-| Skill (`name`) | Arquivo | Descrição (resumida) | Quando usar |
+| Skill (`name`) | File | Description (summary) | When to use |
 | -------------- | ------- | --------------------- | ----------- |
-| `initialize-dev-kit` | `initialize-dev-kit/SKILL.md` | Valida e inicializa o ecossistema local (`~/dev`), incluindo layout, shared infra, MCP e rede. | Primeira configuração da máquina ou quando algo estrutural do kit parece quebrado ou inconsistente. |
-| `configure-cursor-mcp` | `configure-cursor-mcp/SKILL.md` | Guia a configuração do MCP do Cursor apontando para `~/dev`, priorizando o servidor de filesystem. | Ao configurar ou revisar MCPs (filesystem, playwright, chrome-devtools) ou quando o Cursor não enxerga corretamente o ecossistema. |
-| `clone-and-register-project` | `clone-and-register-project/SKILL.md` | Clona (ou registra) um repositório em `~/dev/projects/{repo}` e integra com shared infra, nginx e AI context. | Quando um novo projeto deve entrar no ecossistema e seguir o padrão de infra compartilhada. |
-| `choose-project-template` | `choose-project-template/SKILL.md` | Ajuda a escolher o template adequado (laravel-simple, node-simple, custom etc.). | Antes de criar/adaptar um projeto novo, para decidir entre template simples ou custom. |
-| `adapt-project-structure` | `adapt-project-structure/SKILL.md` | Alinha um projeto existente ao padrão de `~/dev` (Docker, `dev-network`, nginx, `.ai`). | Quando um projeto legado ou “solto” precisa aderir à estrutura padrão do kit. |
-| `create-project-ai-context` | `create-project-ai-context/SKILL.md` | Cria o contexto mínimo de IA para um projeto (`.ai/context.md` e skill de contexto). | Quando um projeto ainda não tem contexto local claro para o Cursor e precisa de documentação operacional concisa. |
-| `create-project-agent` | `create-project-agent/SKILL.md` | Cria um agente especializado para um projeto em `.ai/agents/`, com escopo, prioridades e áreas críticas. | Quando você quer um agente dedicado para entender e revisar um projeto específico de ponta a ponta. |
-| `diagnose-local-routing` | `diagnose-local-routing/SKILL.md` | Diagnostica problemas de acesso local envolvendo nginx central, `hosts`, `dev-network` e containers. | Quando um domínio local não abre, retorna 502, ou parece apontar para o serviço errado. |
-| `register-local-domain` | `register-local-domain/SKILL.md` | Registra um domínio local para um projeto no nginx central, incluindo `hosts` e checagem de conflitos. | Ao integrar um projeto à camada de domains locais (ex.: `meu-projeto.local`). |
-| `generate-task-prompt` | `generate-task-prompt/SKILL.md` | Constrói prompts estruturados para tarefas, após coletar contexto por perguntas guiadas. | Quando for necessário criar um prompt claro/operacional para uma task, automação, nova skill ou fluxo. |
-| `generate-postman-collection` | `generate-postman-collection/SKILL.md` | Gera coleções Postman v2.1 consistentes a partir de APIs, OpenAPI ou requisitos textuais. | Quando o usuário pedir coleção Postman ou precisar versionar/atualizar requests de uma API no Postman. |
+| `initialize-dev-kit` | `initialize-dev-kit/SKILL.md` | Validates and initializes the local ecosystem (`~/dev`), including layout, shared infra, MCP, and network. | During first machine setup or when core kit structure seems broken or inconsistent. |
+| `configure-cursor-mcp` | `configure-cursor-mcp/SKILL.md` | Guides Cursor MCP configuration pointing to `~/dev`, prioritizing the filesystem server. | When configuring or reviewing MCPs (filesystem, playwright, chrome-devtools), or when Cursor cannot see the ecosystem correctly. |
+| `clone-and-register-project` | `clone-and-register-project/SKILL.md` | Clones (or registers) a repository under `~/dev/projects/{repo}` and integrates it with shared infra, nginx, and AI context. | When a new project must be onboarded into the ecosystem and follow the shared infrastructure pattern. |
+| `choose-project-template` | `choose-project-template/SKILL.md` | Helps choose the appropriate template (laravel-simple, node-simple, custom, etc.). | Before creating/adapting a new project, to decide between a simple template or custom approach. |
+| `adapt-project-structure` | `adapt-project-structure/SKILL.md` | Aligns an existing project with the `~/dev` standard (Docker, `dev-network`, nginx, `.ai`). | When a legacy or loosely structured project needs to conform to the kit standard. |
+| `create-project-ai-context` | `create-project-ai-context/SKILL.md` | Creates the minimum AI context for a project (`.ai/context.md` and a context skill). | When a project still lacks clear local context for Cursor and needs concise operational documentation. |
+| `create-project-agent` | `create-project-agent/SKILL.md` | Creates a specialized project agent under `.ai/agents/`, with scope, priorities, and critical areas. | When you want a dedicated agent to understand and review a specific project end-to-end. |
+| `diagnose-local-routing` | `diagnose-local-routing/SKILL.md` | Diagnoses local access issues involving central nginx, `hosts`, `dev-network`, and containers. | When a local domain does not open, returns 502, or seems to route to the wrong service. |
+| `register-local-domain` | `register-local-domain/SKILL.md` | Registers a local domain for a project in central nginx, including `hosts` and conflict checks. | When integrating a project into the local domain layer (e.g., `my-project.local`). |
+| `generate-task-prompt` | `generate-task-prompt/SKILL.md` | Builds structured prompts for tasks after collecting context through guided questions. | When you need a clear operational prompt for a task, automation, new skill, or workflow. |
+| `generate-postman-collection` | `generate-postman-collection/SKILL.md` | Generates consistent Postman v2.1 collections from APIs, OpenAPI specs, or textual requirements. | When the user asks for a Postman collection or needs to version/update API requests in Postman. |
+| `nuxt2-to-nuxt4-migration` | `nuxt2-to-nuxt4-migration/SKILL.md` | Runs operational Nuxt 2 to Nuxt 4 migration with npm and TypeScript, focused on behavioral equivalence and traceability. | Use when the user requests migration of legacy Nuxt 2 projects to Nuxt 4, including batch/multi-project scenarios with human approval checkpoints. |
 
-## Convenções
+## Conventions
 
-- **Frontmatter**: cada `SKILL.md` começa com `name` (identificador da skill) e `description` (quando usar).
-- **Escopo**: estas skills assumem o ecossistema raiz em `~/dev` com pastas `infra/`, `projects/`, `templates/`, `scripts/` e `.ai/`.
-- **Evolução**: ao adicionar novas skills neste diretório, mantenha este `README.md` atualizado com:
-  - `name` da skill  
-  - subpasta/arquivo  
-  - resumo de 1 linha  
-  - gatilhos claros de uso (“quando usar”)
+- **Frontmatter**: each `SKILL.md` starts with `name` (skill identifier) and `description` (when to use it).
+- **Scope**: these skills assume the root ecosystem in `~/dev` with `infra/`, `projects/`, `templates/`, `scripts/`, and `.ai/` directories.
+- **Evolution**: when adding new skills to this directory, keep this `README.md` updated with:
+  - skill `name`  
+  - subfolder/file  
+  - one-line summary  
+  - clear usage triggers ("when to use")
 
