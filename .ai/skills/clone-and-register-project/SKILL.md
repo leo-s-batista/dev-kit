@@ -69,10 +69,11 @@ Bring a new project into the ecosystem’s operational standard without assuming
 After clone, if the project uses shared MySQL/Redis and central nginx, run from `~/dev`:
 
 ```bash
-bash scripts/integrate-laravel-shared-infra.sh <repo-basename> <local-domain>
+bash scripts/integrate-laravel-shared-infra.sh <repo-basename> <local-domain> [--no-nginx]
 ```
 
 Example: `bash scripts/integrate-laravel-shared-infra.sh pes1_backend pes1-backend.local`
+Without nginx at first: `bash scripts/integrate-laravel-shared-infra.sh pes1_backend pes1-backend.local --no-nginx`
 
 ## Constraints
 

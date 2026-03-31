@@ -15,6 +15,8 @@ server {
         include fastcgi_params;
         set $upstream __PREFIX__-app:9000;
         fastcgi_pass $upstream;
-        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        # PHP-FPM container mounts code at /var/www
+        fastcgi_param SCRIPT_FILENAME /var/www/public$fastcgi_script_name;
+        fastcgi_param DOCUMENT_ROOT /var/www/public;
     }
 }
