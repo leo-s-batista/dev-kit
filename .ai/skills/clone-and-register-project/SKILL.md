@@ -18,7 +18,8 @@ Bring a new project into the ecosystem’s operational standard without assuming
 ## Required steps
 
 1. Gather initial info
-   - repository URL
+   - repository URL (optional when local path is already provided)
+   - existing local path (if already cloned), e.g. `~/dev/projects/solar_agency`
    - main stack
    - project type:
      - laravel
@@ -29,11 +30,21 @@ Bring a new project into the ecosystem’s operational standard without assuming
 
 2. Ensure source code exists at `~/dev/projects/{repo-basename}`
    - derive `{repo-basename}` from the URL (e.g. `https://github.com/org/pes1_backend.git` → `pes1_backend`)
+   - if user provides an existing local path, trust that path first and set `{repo-basename}` from that folder name
+   - if provided path is already under `~/dev/projects/`, keep it as-is (do not rename/move without confirmation)
    - if repo does not exist locally: clone into `~/dev/projects/{repo-basename}`
    - if repo already exists locally (e.g. `pes1_frontend`): skip cloning and continue with inspection
    - if Git auth fails (private repo / missing SSH key), offer local copy fallback:
      - Windows path example: `D:\Main\project` → WSL `/mnt/d/Main/project`
      - copy with `rsync -a <src>/ ~/dev/projects/{repo-basename}/`
+
+### Already-cloned fast path
+
+When the user states the repository is already cloned (example: `~/dev/projects/solar_agency`):
+- skip clone and skip auth troubleshooting
+- validate folder exists and is a git repository
+- continue directly to project inspection and ecosystem integration
+- still ask the required setup questions (shared infra, domain, worker, scheduler, `.ai/context.md`)
 
 3. Inspect the project
    - is there `docker-compose.yml`?
